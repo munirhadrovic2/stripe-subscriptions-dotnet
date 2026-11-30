@@ -4,7 +4,7 @@ A small, production-minded example of **recurring billing with Stripe in ASP.NET
 hosted Checkout, the Customer Portal, and webhooks that keep the app's database in sync with Stripe
 safely, even when events arrive twice or out of order.
 
-![CI](https://github.com/OWNER/stripe-subscriptions-dotnet/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/munirhadrovic2/stripe-subscriptions-dotnet/actions/workflows/ci.yml/badge.svg)
 
 ## What it shows
 
