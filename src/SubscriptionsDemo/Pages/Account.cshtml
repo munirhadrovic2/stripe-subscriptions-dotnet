@@ -1,0 +1,39 @@
+@page
+@model AccountModel
+@{
+    ViewData["Title"] = "Account";
+    var subscription = Model.Subscription;
+}
+
+<h1>Your account</h1>
+<p>Signed in as <strong>@Model.CurrentUser!.Email</strong></p>
+
+<section class="card">
+    <h2>Subscription</h2>
+    @if (subscription is null)
+    {
+        <p>You don't have a subscription yet. <a asp-page="/Index">See plans</a></p>
+    }
+    else
+    {
+        <dl>
+            <dt>Plan</dt>
+            <dd>@(Model.Plan?.Name ?? subscription.PriceId)</dd>
+            <dt>Status</dt>
+            <dd><span class="status status--@subscription.Status">@subscription.Status</span></dd>
+            @if (subscription.CurrentPeriodEnd is { } periodEnd && subscription.GrantsAccess)
+            {
+                <dt>@(subscription.CancelAtPeriodEnd ? "Access ends" : "Renews")</dt>
+                <dd>@periodEnd.ToString("d MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture)</dd>
+            }
+        </dl>
+    }
+
+    @if (Model.CurrentUser.StripeCustomerId is not null)
+    {
+        <form method="post" asp-page-handler="ManageBilling">
+            <button type="submit">Manage billing</button>
+        </form>
+        <p class="hint">Change plan, update your card, see invoices or cancel in Stripe's secure portal.</p>
+    }
+</section>

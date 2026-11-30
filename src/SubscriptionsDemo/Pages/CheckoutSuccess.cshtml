@@ -1,0 +1,13 @@
+@page
+@{
+    ViewData["Title"] = "Thank you";
+}
+
+<section class="card card--narrow">
+    <h1>Payment received</h1>
+    <p>
+        Your subscription is being activated. Stripe confirms it with a webhook, which usually
+        takes a few seconds.
+    </p>
+    <p><a asp-page="/Account">Go to your account</a></p>
+</section>

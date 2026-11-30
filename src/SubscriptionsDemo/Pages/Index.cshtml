@@ -1,0 +1,41 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Pricing";
+    var currentPriceId = Model.CurrentSubscription is { GrantsAccess: true } s ? s.PriceId : null;
+}
+
+<section class="hero">
+    <h1>Simple pricing</h1>
+    <p>Pay monthly with Stripe. Change plans or cancel anytime from the billing portal.</p>
+</section>
+
+<div class="plans">
+    @foreach (var plan in Model.Plans)
+    {
+        var isCurrent = plan.PriceId == currentPriceId;
+        <article class="plan @(isCurrent ? "plan--current" : null)">
+            <h2>@plan.Name</h2>
+            <p class="plan__price">@plan.DisplayPrice</p>
+            <ul>
+                @foreach (var feature in plan.Features)
+                {
+                    <li>@feature</li>
+                }
+            </ul>
+            @if (isCurrent)
+            {
+                <p class="badge">Your current plan</p>
+            }
+            else
+            {
+                <form method="post" asp-page-handler="Subscribe">
+                    <input type="hidden" name="planKey" value="@plan.Key" />
+                    <button type="submit">@(currentPriceId is null ? $"Choose {plan.Name}" : $"Switch to {plan.Name}")</button>
+                </form>
+            }
+        </article>
+    }
+</div>
+
+<p class="hint">Test mode: pay with card <code>4242 4242 4242 4242</code>, any future date and any CVC.</p>

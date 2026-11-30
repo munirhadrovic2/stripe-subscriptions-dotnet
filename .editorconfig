@@ -1,0 +1,24 @@
+root = true
+
+[*]
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+charset = utf-8
+
+[*.{json,yml,yaml,csproj,props}]
+indent_size = 2
+
+[*.cs]
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_prefer_braces = true:warning
+dotnet_sort_system_directives_first = true
+# ASP.NET Core has no SynchronizationContext, so ConfigureAwait(false) adds noise without benefit.
+dotnet_diagnostic.CA2007.severity = none
+
+[tests/**.cs]
+# Test names read better as sentences.
+dotnet_diagnostic.CA1707.severity = none
+# Test classes are instantiated by xUnit.
+dotnet_diagnostic.CA1515.severity = none

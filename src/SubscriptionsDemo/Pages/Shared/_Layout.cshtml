@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Subscriptions Demo</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" asp-page="/Index">Subscriptions Demo</a>
+        <nav>
+            <a asp-page="/Index">Pricing</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-page="/Account">Account</a>
+                <form method="post" asp-page="/SignIn" asp-page-handler="SignOut" class="inline">
+                    <button type="submit" class="link">Sign out</button>
+                </form>
+            }
+            else
+            {
+                <a asp-page="/SignIn">Sign in</a>
+            }
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer>
+        ASP.NET Core · Stripe Checkout, Billing Portal &amp; webhooks · test mode only
+    </footer>
+</body>
+</html>
